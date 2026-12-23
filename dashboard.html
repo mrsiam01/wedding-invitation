@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অতিথি তালিকা · Guest List Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--maroon:#7a1f2b;--gold:#c9a227;--cream:#fffaf0;--ink:#33261d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{color:var(--maroon);font-size:1.5rem;margin:.4em 0}
+.card{background:#fff;border:1px solid #eadfc8;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(122,31,43,.06)}
+label{display:block;font-size:.9rem;margin:10px 0 4px}
+input{width:100%;padding:11px;border:1px solid #d8c9a8;border-radius:9px;font-size:1rem}
+button{background:var(--maroon);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:1rem;cursor:pointer;margin:12px 8px 0 0}
+button.ghost{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}
+button:disabled{opacity:.55;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid #eadfc8;border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--maroon)}
+.row{border-bottom:1px solid #f0e6d2;padding:12px 2px}
+.row:last-child{border-bottom:0}
+.meta{color:#7a6a58;font-size:.85rem}
+.yes{color:#1e7a34;font-weight:600}.no{color:#b03a3a;font-weight:600}
+.err{color:#b03a3a;white-space:pre-wrap}.ok{color:#1e7a34}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>অতিথি তালিকা · Guest List</h1>
+<p class="meta">মহুয়া ♥ মুসাদ্দিকুর — শুধু তোমার জন্য · Private dashboard</p>
+
+<section id="auth" class="card">
+  <h2>লগইন · Login</h2>
+  <label for="email">ইমেইল · Email</label>
+  <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="password">পাসওয়ার্ড · Password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+  <div>
+    <button id="loginBtn" type="button">লগইন · Log in</button>
+    <button id="signupBtn" type="button" class="ghost">অ্যাকাউন্ট খুলুন · Create account</button>
+  </div>
+  <p id="authMsg" role="status"></p>
+</section>
+
+<section id="dash" class="hidden">
+  <div class="stats">
+    <div class="stat"><b id="stComing">–</b>আসছেন · Coming</div>
+    <div class="stat"><b id="stPeople">–</b>মোট জন · Total people</div>
+    <div class="stat"><b id="stNo">–</b>আসছেন না · Not coming</div>
+    <div class="stat"><b id="stWishes">–</b>শুভকামনা · Wishes</div>
+  </div>
+  <div class="card"><h2>প্রোগ্রাম অনুযায়ী · Per programme</h2><div id="progCounts" class="meta">—</div></div>
+  <div class="card"><h2>সব উত্তর · All replies</h2><div id="list"></div></div>
+  <button id="refreshBtn" type="button" class="ghost">আবার দেখুন · Refresh</button>
+  <button id="logoutBtn" type="button">লগআউট · Log out</button>
+  <p id="dashMsg" role="status"></p>
+</section>
+</div>
+
+<script>
+var SUPABASE_URL = 'https://riukhdyrrxzfkmtmkmrz.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_0EbBI2AA6wawSkLd1X4apQ_eJKiYH_e';
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function msg(el, text, ok){ el.textContent = text || ''; el.className = ok ? 'ok' : 'err'; }
+
+async function load(){
+  var res = await sb.from('rsvps').select('*').order('created_at', {ascending:false});
+  if (res.error){ msg($('dashMsg'), res.error.message); return; }
+  var rows = res.data || [];
+  var coming = rows.filter(function(r){ return r.coming === true; });
+  $('stComing').textContent = coming.length;
+  $('stPeople').textContent = coming.reduce(function(a,r){ return a + (Number(r.party_size) || 1); }, 0);
+  $('stNo').textContent = rows.filter(function(r){ return r.coming === false; }).length;
+  $('stWishes').textContent = rows.filter(function(r){ return r.wish; }).length;
+  var prog = {};
+  coming.forEach(function(r){
+    String(r.programmes || '').split(/[,;]/).map(function(p){ return p.trim(); })
+      .filter(Boolean).forEach(function(p){ prog[p] = (prog[p] || 0) + (Number(r.party_size) || 1); });
+  });
+  var keys = Object.keys(prog);
+  $('progCounts').innerHTML = keys.length
+    ? keys.map(function(k){ return esc(k) + ': <b>' + prog[k] + '</b> জন'; }).join(' · ')
+    : 'কোনো প্রোগ্রাম বেছে নেওয়া হয়নি · No programme choices recorded';
+  $('list').innerHTML = rows.length ? rows.map(function(r){
+    var when = r.created_at ? new Date(r.created_at).toLocaleString() : '';
+    var status = r.coming === true ? '<span class="yes">হ্যাঁ, আসছি · Coming</span>'
+               : r.coming === false ? '<span class="no">আসছি না · Not coming</span>'
+               : '<span class="meta">শুভকামনা · Wish</span>';
+    return '<div class="row"><b>' + esc(r.name || '(নাম নেই · no name)') + '</b> — ' + status +
+      (r.coming ? ' · ' + esc(r.party_size || 1) + ' জন' : '') +
+      (r.programmes ? '<div class="meta">' + esc(r.programmes) + '</div>' : '') +
+      (r.wish ? '<div>“' + esc(r.wish) + '”</div>' : '') +
+      '<div class="meta">' + esc(when) + '</div></div>';
+  }).join('') : '<p class="meta">এখনো কোনো উত্তর নেই · No replies yet</p>';
+}
+async function show(session){
+  var loggedIn = !!(session && session.user);
+  $('auth').classList.toggle('hidden', loggedIn);
+  $('dash').classList.toggle('hidden', !loggedIn);
+  if (loggedIn) load();
+}
+$('loginBtn').addEventListener('click', async function(){
+  var r = await sb.auth.signInWithPassword({email:$('email').value.trim(), password:$('password').value});
+  if (r.error) msg($('authMsg'), r.error.message);
+});
+$('signupBtn').addEventListener('click', async function(){
+  var r = await sb.auth.signUp({email:$('email').value.trim(), password:$('password').value});
+  if (r.error) msg($('authMsg'), r.error.message);
+  else msg($('authMsg'), 'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল confirm করতে বললে inbox দেখো, তারপর লগইন করো। · Account created — confirm by email if asked, then log in.', true);
+});
+$('logoutBtn').addEventListener('click', async function(){ await sb.auth.signOut(); });
+$('refreshBtn').addEventListener('click', load);
+sb.auth.onAuthStateChange(function(_e, session){ show(session); });
+sb.auth.getSession().then(function(r){ show(r.data.session); });
+</script>
+</body>
+</html>

@@ -849,5 +849,51 @@ var q=new URLSearchParams(location.search).get('lang'),saved=null;try{saved=loca
 apply(q==='en'||q==='bn'?q:(saved==='en'?'en':'bn'));
 })();
 </script>
+
+<script>
+/* Supabase RSVP/wish capture — additive only; clipboard flow unchanged */
+(function(){
+  var URL_='https://riukhdyrrxzfkmtmkmrz.supabase.co/rest/v1/rsvps';
+  var KEY='sb_publishable_0EbBI2AA6wawSkLd1X4apQ_eJKiYH_e';
+  function post(row){
+    try{
+      fetch(URL_,{method:'POST',keepalive:true,headers:{
+        'apikey':KEY,'Authorization':'Bearer '+KEY,
+        'Content-Type':'application/json','Prefer':'return=minimal'
+      },body:JSON.stringify(row)}).catch(function(){});
+    }catch(e){}
+  }
+  function bnToNum(t){
+    var d={'০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9};
+    var n=parseInt(String(t||'').replace(/[০-৯]/g,function(c){return d[c];}).replace(/[^0-9]/g,''),10);
+    return isNaN(n)?1:n;
+  }
+  var rsvp=document.getElementById('rsvpForm');
+  if(rsvp) rsvp.addEventListener('submit',function(){
+    var yes=document.getElementById('tagYes'), no=document.getElementById('tagNo');
+    var coming=null;
+    if(yes&&yes.getAttribute('aria-pressed')==='true') coming=true;
+    else if(no&&no.getAttribute('aria-pressed')==='true') coming=false;
+    if(coming===null) return; /* original handler shows toast; nothing to save */
+    var gc=document.getElementById('guestCount');
+    post({
+      name:(document.getElementById('rsvpName')||{}).value?document.getElementById('rsvpName').value.trim():null,
+      coming:coming,
+      party_size:coming?(gc?bnToNum(gc.textContent):1):0,
+      programmes:null, /* static Draft 2 has no programme selector */
+      wish:null
+    });
+  });
+  var wish=document.getElementById('wishForm');
+  if(wish) wish.addEventListener('submit',function(){
+    var w=(document.getElementById('wishText')||{}).value;
+    if(!w||!w.trim()) return;
+    post({
+      name:(document.getElementById('wishName')||{}).value?document.getElementById('wishName').value.trim():null,
+      coming:null,party_size:null,programmes:null,wish:w.trim()
+    });
+  });
+})();
+</script>
 </body>
 </html>
