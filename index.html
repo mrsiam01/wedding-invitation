@@ -45,11 +45,14 @@
   .scene.active .bg{ animation:kenburns 14s ease-out both; }
   @keyframes kenburns{ from{ transform:translateY(var(--bg-y,0%)) scale(var(--bg-s0,1.16)); }
     to{ transform:translateY(var(--bg-y,0%)) scale(var(--bg-s1,1.04)); } }
-  .bg-couple{ --bg-y:-10%; }
-  /* colour fest: couple sits low in the artwork, so lift the picture
-     up until both faces clear the text card */
+  /* cartoon faces sit low in every scene artwork and the text card
+     starts around 41-47% of the phone height, so lift each picture
+     until the faces clear the card (heads stay below the banner/pill) */
+  .bg-couple{ --bg-y:-20%; }
   .scene-colourfest{ background:linear-gradient(180deg,#fdeeda,#f2b98f 58%,#dd6a55); }
-  .bg-colourfest{ --bg-y:-17%; --bg-s0:1.28; --bg-s1:1.18; }
+  .bg-colourfest{ --bg-y:-23%; --bg-s0:1.28; --bg-s1:1.18; }
+  section[data-label="মেহেদি"] .bg, section[data-label="Mehendi"] .bg{ --bg-y:-15%; }
+  section[data-label="গায়ে হলুদ"] .bg, section[data-label="Gaye Holud"] .bg{ --bg-y:-12%; }
   .card-colourfest{ bottom:84px; }
   .shade{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(60,25,20,.28),transparent 30%,transparent 52%,rgba(50,20,15,.42)); }
   .layer{ opacity:0; }
