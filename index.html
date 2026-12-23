@@ -80,24 +80,24 @@
     box-shadow:0 6px 14px rgba(60,30,10,.3); }
   .scene.active .banner.layer{ animation-name:bannerIn; }
   @keyframes bannerIn{ from{ opacity:0; transform:translate(-50%,-26px);} to{ opacity:1; transform:translate(-50%,0);} }
-  .card{ position:absolute; left:18px; right:18px; bottom:96px; z-index:5; text-align:center;
+  .card{ position:absolute; left:26px; right:26px; max-width:400px; margin-inline:auto; bottom:96px; z-index:5; text-align:center;
     background:
       radial-gradient(circle at 20% 30%, rgba(201,162,39,.10), transparent 55%),
       var(--paper);
     border:1px solid rgba(201,162,39,.45);
     border-radius:46% 54% 52% 48% / 26px 30px 34px 30px;
-    padding:1.35rem 1.3rem 1.2rem;
+    padding:1.05rem 1.05rem .95rem;
     box-shadow:0 14px 30px rgba(50,25,10,.35), inset 0 0 0 5px rgba(253,246,233,.7); }
-  .card h2{ font-family:"Noto Serif Bengali",serif; font-size:1.85rem; color:var(--maroon); line-height:1.25; }
+  .card h2{ font-family:"Noto Serif Bengali",serif; font-size:1.6rem; color:var(--maroon); line-height:1.25; }
   .card .en{ font-family:"Cormorant Garamond",serif; letter-spacing:.28em; text-transform:uppercase;
-    font-size:.82rem; color:var(--sage-d); font-weight:600; margin-top:.15rem; }
-  .card .poem{ margin-top:.55rem; font-size:.98rem; color:#6b4a3a; }
-  .card .venue{ margin-top:.7rem; font-weight:600; color:var(--ink); font-size:.98rem; line-height:1.5; }
-  .card .date{ margin-top:.5rem; font-family:"Noto Serif Bengali",serif; font-weight:700;
-    color:var(--maroon2); font-size:1.12rem; }
-  .btnrow{ display:flex; gap:.55rem; justify-content:center; flex-wrap:wrap; margin-top:.9rem; }
+    font-size:.76rem; color:var(--sage-d); font-weight:600; margin-top:.15rem; }
+  .card .poem{ margin-top:.4rem; font-size:.9rem; color:#6b4a3a; }
+  .card .venue{ margin-top:.5rem; font-weight:600; color:var(--ink); font-size:.9rem; line-height:1.4; }
+  .card .date{ margin-top:.35rem; font-family:"Noto Serif Bengali",serif; font-weight:700;
+    color:var(--maroon2); font-size:1.02rem; }
+  .btnrow{ display:flex; gap:.45rem; justify-content:center; flex-wrap:wrap; margin-top:.65rem; }
   .btn{ display:inline-flex; align-items:center; gap:.4rem; text-decoration:none;
-    border-radius:999px; padding:.55rem 1.05rem; font-size:.92rem; font-weight:600;
+    border-radius:999px; padding:.45rem .9rem; font-size:.88rem; font-weight:600;
     border:1.5px solid var(--maroon); color:var(--maroon); background:transparent; min-height:2.5rem; }
   .btn.solid{ background:var(--maroon); color:var(--cream); }
   .btn:active{ transform:scale(.96); }
@@ -230,13 +230,13 @@
   @keyframes fall{ to{ transform:translate(var(--dx),62vh) rotate(560deg); opacity:0; } }
 
   /* ---------- names scene ---------- */
-  .names-card{ bottom:98px; padding:1.05rem 1.2rem .95rem; }
-  .bismillah{ font-size:1.15rem; color:var(--gold); margin-bottom:.2rem; }
+  .names-card{ bottom:98px; padding:.85rem 1rem .8rem; }
+  .bismillah{ font-size:1.05rem; color:var(--gold); margin-bottom:.2rem; }
   .names-card h1{ font-family:"Noto Serif Bengali",serif; font-weight:800; color:var(--maroon);
-    font-size:clamp(1.35rem,5.6vw,1.7rem); line-height:1.35; }
-  .names-card .amp{ color:var(--gold); font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.15rem; }
-  .names-card .en-names{ font-family:"Cormorant Garamond",serif; font-size:1.02rem; letter-spacing:.05em; color:#6b4a3a; margin-top:.25rem; }
-  .verse{ margin-top:.5rem; font-size:.86rem; color:#7a5540; line-height:1.55; }
+    font-size:clamp(1.2rem,5vw,1.5rem); line-height:1.3; }
+  .names-card .amp{ color:var(--gold); font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1rem; }
+  .names-card .en-names{ font-family:"Cormorant Garamond",serif; font-size:.95rem; letter-spacing:.05em; color:#6b4a3a; margin-top:.25rem; }
+  .verse{ margin-top:.4rem; font-size:.8rem; color:#7a5540; line-height:1.45; }
 
   /* ---------- countdown ---------- */
   .count-scene{ background:
@@ -343,7 +343,7 @@
     12%{ opacity:.95; } 88%{ opacity:.8; }
     100%{ transform:translateY(-108dvh) translateX(var(--drift,20px)); opacity:0; } }
   .thanks-card{ bottom:104px; }
-  .thanks-card h2{ font-size:2.2rem; }
+  .thanks-card h2{ font-size:1.9rem; }
 
   /* ---------- nav ---------- */
   .nav{ position:absolute; left:0; right:0; bottom:0; z-index:10;
